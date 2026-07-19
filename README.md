@@ -35,15 +35,25 @@ front end and a single-file `http.server`-based API on the back end.
 
 .
 ├── index.html            # Home page (hero + contact form)
+
 ├── gallery.html           # Gallery page (grid, favourites, upload modal)
+
 ├── styles.css              # Shared dark-theme styling for both pages
+
 ├── app.js                  # Front-end logic: rendering, uploads, API calls
+
 ├── server.py                # Zero-dependency Python HTTP server + JSON API
+
 ├── gallery-items.json        # Persisted gallery metadata (auto-created/updated)
+
 ├── assets/
+
 │   └── images/               # Uploaded image files (created at runtime)
+
 ├── .gitignore
+
 ├── LICENSE
+
 └── README.md
 
 ## Requirements
