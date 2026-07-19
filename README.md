@@ -34,6 +34,7 @@ front end and a single-file `http.server`-based API on the back end.
 ## Project Structure
 
 .
+
 ├── index.html            # Home page (hero + contact form)
 
 ├── gallery.html           # Gallery page (grid, favourites, upload modal)
