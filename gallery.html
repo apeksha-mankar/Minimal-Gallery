@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery | Alina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand">
+        <div class="title">Alina</div>
+        <div class="studio">ourcornertalks</div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="gallery.html" class="active">Gallery</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <button class="btn hide-mobile" data-add-image>Add Image</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section style="padding-top: 32px;">
+      <h2 class="section-heading">Gallery</h2>
+      <p class="section-subtext">Image-only showcase. One line description, captured date, and upload date.</p>
+
+      <div class="favorites-wrap">
+        <div class="favorites-head">
+          <h3 class="section-heading small">Favourite Images</h3>
+          <p class="section-subtext">Stored favourites appear here.</p>
+        </div>
+        <div class="gallery-grid favorites-grid" data-favorites-grid></div>
+      </div>
+
+      <div class="gallery-grid" data-gallery-grid></div>
+    </section>
+  </main>
+
+  <div class="modal" data-modal>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Add Image</h3>
+        <button class="btn secondary" type="button" data-close-modal>Close</button>
+      </div>
+      <form data-add-form>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="imageFile">Upload image</label>
+            <input id="imageFile" name="imageFile" type="file" accept="image/*" required />
+          </div>
+          <div class="form-field">
+            <label for="capturedDate">Date captured</label>
+            <input id="capturedDate" name="capturedDate" type="date" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="description">Description</label>
+            <input id="description" name="description" type="text" maxlength="160" placeholder="One line description" required />
+          </div>
+        </div>
+        <button class="btn" type="submit">Save Image</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
