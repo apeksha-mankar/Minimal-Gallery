@@ -84,15 +84,25 @@ gallery items. Runs on `0.0.0.0:8000` by default.
 Key responsibilities:
 
 | Function | Purpose |
+
 | `normalize_store(items)` | Ensures every stored item has a stable `id`, generating one for legacy/malformed entries. |
+
 | `deduplicate_store(items)` | Removes duplicate entries that point at the same image path, preserving a `favorite` flag if any duplicate had one. |
+
 | `hydrate_missing_assets(items)` | Scans `assets/images/` and auto-registers any image file not yet present in the JSON store (useful if images are dropped into the folder manually). |
+
 | `load_store()` / `save_store(items)` | Reads/writes `gallery-items.json`, running normalization, hydration, and de-duplication on every load. |
+
 | `parse_data_url(image_data)` | Decodes a base64 `data:` URL (from the browser's `FileReader`) into raw bytes + a file extension. |
+
 | `save_gallery_item(payload)` | Validates and stores a new upload. Uses a SHA-256 hash of the image bytes to avoid saving duplicate files; updates metadata in place if the same image is re-uploaded. |
+
 | `delete_gallery_item(item_id)` | Removes an item's metadata and its image file from disk. |
+
 | `toggle_favorite(item_id, favorite)` | Sets the `favorite` flag on an item. |
+
 | `update_gallery_item(item_id, payload)` | Patches `description`, `captured`, and/or `uploaded` fields. |
+
 | `GalleryHandler` | `BaseHTTPRequestHandler` subclass implementing `GET`, `POST`, `PATCH`, and `DELETE` routes (see [API Reference](#api-reference)). Also serves static files from the project root and blocks path traversal outside of it. |
 
 ### `app.js`
@@ -194,12 +204,19 @@ entries if desired. **The image files it references must exist under
 All endpoints are served by `server.py` on `http://127.0.0.1:8000`.
 
 | Method | Path | Body | Description |
+
 | `GET` | `/api/gallery` | — | Returns the full list of gallery items. |
+
 | `POST` | `/api/gallery` | `{ image: dataURL, description, captured, uploaded? }` | Adds a new image. Deduplicates by content hash — re-uploading the same image updates its metadata instead of creating a duplicate. |
+
 | `PATCH` | `/api/gallery/:id` | `{ description?, captured?, uploaded? }` | Updates one or more fields on an existing item. |
+
 | `PATCH` | `/api/gallery/:id/favorite` | `{ favorite: boolean }` | Sets the favourite flag on an item. |
+
 | `DELETE` | `/api/gallery/:id` | — | Deletes an item's metadata and its image file. |
+
 | `GET` | `/assets/images/*` | — | Serves an uploaded image file. |
+
 | `GET` | `/*` | — | Serves static site files (`index.html`, `gallery.html`, `styles.css`, `app.js`, etc.) relative to the project root. |
 
 All responses are JSON. Errors return `400 Bad Request` with
