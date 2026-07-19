@@ -229,6 +229,3 @@ GalleryItem {
   typically be excluded from version control (see `.gitignore`) unless you
   intend to ship a fixed set of sample photos.
 
-## License
-
-Released under the [MIT License](LICENSE).
